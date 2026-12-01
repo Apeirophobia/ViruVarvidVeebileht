@@ -188,4 +188,20 @@ describe("CustomersController", () => {
         expect(mocks.gimmePassword).not.toHaveBeenCalled();
         expect(mocks.create).not.toHaveBeenCalled();
     });
+
+    test("Return_PasswordMismatchOnCreate_With406Status", async () => {
+        const req = {
+            body: { ...customerData, PasswordConfirmation: "different-password" }
+        } as unknown as Request;
+        const res = makeResponse();
+
+        await CustomersController.create(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(406);
+        expect(res.send).toHaveBeenCalledWith({
+            error: "Passwords do not match, please check your info."
+        });
+        expect(mocks.gimmePassword).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
+    });
 });
