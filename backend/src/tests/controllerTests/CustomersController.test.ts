@@ -68,4 +68,20 @@ describe("CustomersController", () => {
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.send).toHaveBeenCalledWith(customers);
     });
+
+    test("Return_OneCustomerByID_With200Status", async () => {
+        const customer = {
+            CustomerID: "01a2321c-7d9b-7295-8fd5-c64aeaba98d4",
+            FirstName: "Assar"
+        };
+        const req = { params: { id: customer.CustomerID } } as unknown as Request;
+        const res = makeResponse();
+        mocks.findByPk.mockResolvedValue(customer);
+
+        await CustomersController.getByID(req, res);
+
+        expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(customer.CustomerID);
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(customer);
+    });
 });
