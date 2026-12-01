@@ -170,4 +170,22 @@ describe("CustomersController", () => {
         expect(res.status).toHaveBeenCalledWith(204);
         expect(res.send).toHaveBeenCalledWith({ message: "No content" });
     });
+
+    test("Return_MissingParametersOnCreate_With400Status", async () => {
+        const req = {
+            body: { FirstName: customerData.FirstName }
+        } as unknown as Request;
+        const res = makeResponse();
+
+        await CustomersController.create(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(400);
+        expect(res.send).toHaveBeenCalledWith(
+            expect.objectContaining({
+                error: expect.stringContaining("Missing parameters")
+            })
+        );
+        expect(mocks.gimmePassword).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
+    });
 });
