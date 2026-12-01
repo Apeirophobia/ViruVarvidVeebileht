@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import type { Request, Response } from "express";
 
+// Andmebaasi meetodite mockimine
 const mocks = vi.hoisted(() => ({
     findAll: vi.fn(),
     findByPk: vi.fn(),
@@ -9,6 +10,7 @@ const mocks = vi.hoisted(() => ({
     gimmePassword: vi.fn()
 }));
 
+// Andmebaasi mockimine
 vi.mock("../../db.ts", () => ({
     db: {
         customers: {
@@ -19,6 +21,7 @@ vi.mock("../../db.ts", () => ({
     }
 }));
 
+// Abifunktsioonide mockimine
 vi.mock("../../controllers/Utilities.ts", () => ({
     default: {
         getBaseURL: mocks.getBaseURL,
@@ -28,6 +31,7 @@ vi.mock("../../controllers/Utilities.ts", () => ({
 
 import CustomersController from "../../controllers/CustomersController.ts";
 
+// Testides kasutatavad kliendi andmed
 const customerData = {
     FirstName: "Assar",
     LastName: "Gabrielsson",
