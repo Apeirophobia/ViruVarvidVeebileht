@@ -50,7 +50,7 @@ async function deleteContact() {
   <main>
     <h1>Contacts</h1>
 
-    <button id="createService" @click="createContact">Add contact</button>
+    <button id="createContact" @click="createContact">Add contact</button>
     <p v-if="error">{{ error }}</p>
 
     <ContactsList :key="listVersion" @select="selectContact" />
