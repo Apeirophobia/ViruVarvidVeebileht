@@ -153,4 +153,21 @@ describe("CustomersController", () => {
         expect(res.status).toHaveBeenCalledWith(201);
         expect(res.send).toHaveBeenCalledWith(customer);
     });
+
+    test("Return_NoContentOnDelete__With204Status", async () => {
+        const customer = {
+            CustomerID: "01a2321c-7d9b-7295-8fd5-c64aeaba98d4",
+            destroy: vi.fn().mockResolvedValue(undefined)
+        };
+        const req = { params: { id: customer.CustomerID } } as unknown as Request;
+        const res = makeResponse();
+        mocks.findByPk.mockResolvedValue(customer);
+
+        await CustomersController.deleteByID(req, res);
+
+        expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(customer.CustomerID);
+        expect(customer.destroy).toHaveBeenCalledOnce();
+        expect(res.status).toHaveBeenCalledWith(204);
+        expect(res.send).toHaveBeenCalledWith({ message: "No content" });
+    });
 });
