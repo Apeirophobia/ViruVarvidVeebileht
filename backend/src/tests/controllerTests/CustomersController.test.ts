@@ -88,4 +88,34 @@ describe("CustomersController", () => {
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.send).toHaveBeenCalledWith(customer);
     });
+
+    test("Return_CreatedCustomer_With201Status", async () => {
+        mocks.create.mockImplementation((customer) => Promise.resolve(customer));
+        const req = {
+            protocol: "http",
+            get: vi.fn(() => "localhost:3000"),
+            body: customerData
+        } as unknown as Request;
+        const res = makeResponse();
+
+        await CustomersController.create(req, res);
+
+        expect(mocks.gimmePassword).toHaveBeenCalledExactlyOnceWith(customerData.Password);
+        expect(mocks.create).toHaveBeenCalledOnce();
+        const createdCustomer = mocks.create.mock.calls[0][0];
+        expect(mocks.create).toHaveBeenCalledWith(
+            expect.objectContaining({
+                FirstName: customerData.FirstName,
+                LastName: customerData.LastName,
+                DisplayName: customerData.DisplayName,
+                Email: customerData.Email,
+                PasswordHash: "hashed-password",
+                UserStatus: "unverified"
+            })
+        );
+        expect(res.location).toHaveBeenCalledWith(
+            `http://localhost:3000/customers/${createdCustomer.CustomerID}`
+        );
+        expect(res.sendStatus).toHaveBeenCalledWith(201);
+    });
 });
