@@ -118,4 +118,39 @@ describe("CustomersController", () => {
         );
         expect(res.sendStatus).toHaveBeenCalledWith(201);
     });
+
+    test("Return_ModifiedByID_With201Status", async () => {
+        const customer = {
+            CustomerID: "01a2321c-7d9b-7295-8fd5-c64aeaba98d4",
+            FirstName: "Old",
+            LastName: "Name",
+            DisplayName: "OldName",
+            Email: "old@example.com",
+            save: vi.fn().mockResolvedValue(undefined)
+        };
+        const req = {
+            protocol: "http",
+            get: vi.fn(() => "localhost:3000"),
+            params: { id: customer.CustomerID },
+            body: {
+                FirstName: "New",
+                LastName: "Name",
+                DisplayName: "NewName",
+                Email: "new@example.com"
+            }
+        } as unknown as Request;
+        const res = makeResponse();
+        mocks.findByPk.mockResolvedValue(customer);
+
+        await CustomersController.modifyByID(req, res);
+
+        expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(customer.CustomerID);
+        expect(customer).toMatchObject(req.body);
+        expect(customer.save).toHaveBeenCalledOnce();
+        expect(res.location).toHaveBeenCalledWith(
+            `http://localhost:3000/customers/${customer.CustomerID}`
+        );
+        expect(res.status).toHaveBeenCalledWith(201);
+        expect(res.send).toHaveBeenCalledWith(customer);
+    });
 });
