@@ -204,4 +204,19 @@ describe("CustomersController", () => {
         expect(mocks.gimmePassword).not.toHaveBeenCalled();
         expect(mocks.create).not.toHaveBeenCalled();
     });
+
+    test("Return_NotFoundOnGetByID_With404Status", async () => {
+        const missingID = "01a2321c-9a60-714c-80fd-c446a627c637";
+        const req = { params: { id: missingID } } as unknown as Request;
+        const res = makeResponse();
+        mocks.findByPk.mockResolvedValue(null);
+
+        await CustomersController.getByID(req, res);
+
+        expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(missingID);
+        expect(res.status).toHaveBeenCalledWith(404);
+        expect(res.send).toHaveBeenCalledWith({
+            error: `Customer with ID ${missingID} not found`
+        });
+    });
 });
