@@ -7,6 +7,10 @@ const props = defineProps<{
   CustomerID: string
 }>()
 
+const emit = defineEmits<{
+  edit: []
+}>()
+
 const customer = ref<Customer | null>(null)
 const error = ref('')
 
@@ -34,6 +38,7 @@ watch(() => props.CustomerID, loadCustomer, { immediate: true })
       <p>Last name: {{ customer.LastName }}</p>
       <p>Display name: {{ customer.DisplayName }}</p>
       <p>Email: {{ customer.Email }}</p>
+      <button id="editCustomer" type="button" @click="emit('edit')">Edit</button>
     </div>
   </section>
 </template>

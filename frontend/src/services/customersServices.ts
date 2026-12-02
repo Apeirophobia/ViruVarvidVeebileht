@@ -1,4 +1,4 @@
-import type { Customer, CustomerCreateInput } from '../types/Customer'
+import type { Customer, CustomerCreateInput, CustomerUpdateInput } from '../types/Customer'
 
 const API_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8080'
 
@@ -24,6 +24,13 @@ export const customersServices = {
   create(customer: CustomerCreateInput): Promise<void> {
     return request<void>('/customers', {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(customer)
+    })
+  },
+  update(id: string, customer: CustomerUpdateInput): Promise<void> {
+    return request<void>(`/customers/${encodeURIComponent(id)}`, {
+      method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(customer)
     })

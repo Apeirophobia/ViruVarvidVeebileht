@@ -36,7 +36,7 @@ onMounted(loadCustomers)
           type="button"
           @click="emit('select', customer.CustomerID)"
         >
-          {{ customer.DisplayName || `${customer.FirstName} ${customer.LastName}` }}
+          {{ customer.DisplayName || customer.FirstName }}
         </button>
         ({{ customer.CustomerID }})
       </li>

@@ -14,3 +14,10 @@ export interface CustomerCreateInput {
   Password: string
   PasswordConfirmation: string
 }
+
+export interface CustomerUpdateInput {
+  FirstName: string
+  LastName: string
+  DisplayName: string
+  Email: string
+}
