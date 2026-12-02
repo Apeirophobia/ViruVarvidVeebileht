@@ -4,12 +4,14 @@ import CustomerCreateForm from '../components/customers/CustomerCreateForm.vue'
 import CustomerEditForm from '../components/customers/CustomerEditForm.vue'
 import CustomersDetails from '../components/customers/CustomersDetails.vue'
 import CustomersList from '../components/customers/CustomersList.vue'
+import { customersServices } from '../services/customersServices'
 
 const selectedCustomerId = ref<string | null>(null)
 const creatingCustomer = ref(false)
 const editingCustomer = ref(false)
 const listVersion = ref(0)
 const detailsVersion = ref(0)
+const error = ref('')
 
 function selectCustomer(id: string) {
   selectedCustomerId.value = id
@@ -34,6 +36,22 @@ function customerUpdated() {
   listVersion.value++
   detailsVersion.value++
 }
+
+async function deleteCustomer() {
+  if (!selectedCustomerId.value || !confirm('Delete this customer?')) return
+
+  error.value = ''
+
+  try {
+    await customersServices.delete(selectedCustomerId.value)
+    selectedCustomerId.value = null
+    editingCustomer.value = false
+    listVersion.value++
+  } catch (err) {
+    error.value = 'Cannot delete this customer.'
+    console.error(err)
+  }
+}
 </script>
 
 <template>
@@ -42,6 +60,7 @@ function customerUpdated() {
     <button id="createCustomer" type="button" @click="startCreatingCustomer">
       Create customer
     </button>
+    <p v-if="error">{{ error }}</p>
     <CustomersList :key="listVersion" @select="selectCustomer" />
 
     <section v-if="creatingCustomer">
@@ -58,5 +77,13 @@ function customerUpdated() {
       :CustomerID="selectedCustomerId"
       @edit="editingCustomer = true"
     />
+    <button
+      v-if="selectedCustomerId && !editingCustomer"
+      id="deleteCustomer"
+      type="button"
+      @click="deleteCustomer"
+    >
+      Delete
+    </button>
   </main>
 </template>
