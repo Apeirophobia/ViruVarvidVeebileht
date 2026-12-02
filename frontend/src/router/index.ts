@@ -6,6 +6,7 @@ import ServicesView from "../views/ServicesView.vue"
 import RegisterView from "../views/RegisterView.vue"
 import UsersView from "../views/UsersView.vue"
 import ContactsView from "@/views/ContactsView.vue"
+import CustomersView from "../views/CustomersView.vue"
 /*teiste vaadete impordid käivad siia ka*/
 const router = createRouter({
   history: createWebHistory(),
@@ -34,6 +35,11 @@ const router = createRouter({
       path: "/contacts",
       name: "contacts",
       component: ContactsView
+    },
+    {
+      path: "/customers",
+      name: "customers",
+      component: CustomersView
     }
   ]
 })
