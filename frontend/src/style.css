@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+#app > div > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px max(24px, calc((100% - 1000px) / 2));
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+  margin: 0;
+  color: #183b5b;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #34516d;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.router-link-active {
+  color: white;
+  background: #28618c;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+section {
+  margin: 20px 0;
+}
+
+label {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+input,
+textarea {
+  padding: 7px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+button {
+  margin: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #28618c;
+  color: white;
+  cursor: pointer;
+}
+
+button[id^='delete'] {
+  background: #a83d42;
+}
+
+@media (max-width: 600px) {
+  #app > div > header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+}
