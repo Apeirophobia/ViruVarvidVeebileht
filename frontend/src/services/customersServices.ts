@@ -34,5 +34,10 @@ export const customersServices = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(customer)
     })
+  },
+  delete(id: string): Promise<void> {
+    return request<void>(`/customers/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    })
   }
 }
