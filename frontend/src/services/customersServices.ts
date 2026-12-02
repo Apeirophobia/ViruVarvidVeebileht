@@ -14,5 +14,8 @@ async function request<T>(endpoint: string): Promise<T> {
 export const customersServices = {
   getAll(): Promise<Customer[]> {
     return request<Customer[]>('/customers')
+  },
+  getByID(id: string): Promise<Customer> {
+    return request<Customer>(`/customers/${encodeURIComponent(id)}`)
   }
 }

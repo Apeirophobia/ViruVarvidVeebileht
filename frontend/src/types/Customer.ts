@@ -3,4 +3,5 @@ export interface Customer {
   FirstName: string
   LastName: string
   DisplayName: string
+  Email: string
 }

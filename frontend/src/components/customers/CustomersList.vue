@@ -5,6 +5,9 @@ import type { Customer } from '../../types/Customer'
 
 const customers = ref<Customer[]>([])
 const error = ref('')
+const emit = defineEmits<{
+  select: [id: string]
+}>()
 
 async function loadCustomers() {
   error.value = ''
@@ -28,7 +31,13 @@ onMounted(loadCustomers)
     <p v-else-if="customers.length === 0">No customers have been found.</p>
     <ul v-else>
       <li v-for="customer in customers" :key="customer.CustomerID">
-        {{ customer.DisplayName || `${customer.FirstName} ${customer.LastName}` }}
+        <button
+          :id="'details-' + customer.CustomerID"
+          type="button"
+          @click="emit('select', customer.CustomerID)"
+        >
+          {{ customer.DisplayName || `${customer.FirstName} ${customer.LastName}` }}
+        </button>
       </li>
     </ul>
   </section>
