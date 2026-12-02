@@ -38,6 +38,7 @@ onMounted(loadCustomers)
         >
           {{ customer.DisplayName || `${customer.FirstName} ${customer.LastName}` }}
         </button>
+        ({{ customer.CustomerID }})
       </li>
     </ul>
   </section>
