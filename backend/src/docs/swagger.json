@@ -6,6 +6,67 @@
         "description": "Hajusrakenduste näidisprojekt"
     },
     "paths": {
+        "/customers": {
+            "summary": "To access customers from database",
+            "description": "GET - Returns list of all customers\nPOST - Creates a new customer",
+            "get": {
+                "summary": "Returns list of all customers",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Customer_Response"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Adds a customer to database based on request body",
+                "requestBody": {
+                    "description": "Request body must contain FirstName, LastName, DisplayName, Email, Password and PasswordConfirmation. Password and PasswordConfirmation must match.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerPost_Body"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Parameters missing",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerParameterMissing_Response"
+                                }
+                            }
+                        }
+                    },
+                    "406": {
+                        "description": "Passwords do not match",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerPasswordMismatch_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/contacts": {
             "summary": "To access contacts from database",
             "description": "GET - Returns list of all contacts\nPOST - Creates a new contact",
@@ -187,6 +248,150 @@
     },
     "components": {
         "schemas": {
+            "Customer_Response": {
+                "type": "object",
+                "properties": {
+                    "CustomerID": {
+                        "format": "uuid",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    },
+                    "Password": {
+                        "type": "string",
+                        "description": "Field returned by the current API implementation.",
+                        "example": "********"
+                    },
+                    "OrderIDList": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": []
+                    }
+                }
+            },
+            "CustomerPost_Body": {
+                "type": "object",
+                "required": [
+                    "FirstName",
+                    "LastName",
+                    "DisplayName",
+                    "Email",
+                    "Password",
+                    "PasswordConfirmation"
+                ],
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    },
+                    "Password": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "test12345"
+                    },
+                    "PasswordConfirmation": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "test12345"
+                    }
+                }
+            },
+            "CustomerModifyByID_Body": {
+                "type": "object",
+                "required": [
+                    "FirstName",
+                    "LastName",
+                    "DisplayName",
+                    "Email"
+                ],
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    }
+                }
+            },
+            "CustomerParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters (FirstName, LastName, DisplayName, Email, Password, PasswordConfirmation), please review data"
+                    }
+                }
+            },
+            "CustomerPasswordMismatch_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Passwords do not match, please check your info."
+                    }
+                }
+            },
+            "CustomerModifyParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters, please review data"
+                    }
+                }
+            },
+            "CustomerNotFound_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Customer with ID 01a1e859-fe60-72ea-8345-553910c64abe not found"
+                    }
+                }
+            },
             "ContactGet_Response": {
                 "type": "object",
                 "properties": {
