@@ -17,37 +17,34 @@ Open Terminal in Visual Studio Code
 
 Make sure that you are in the root directory: "...\ViruVarvidVeebileht"
 
-<h3> Backend setup </h3>
-in Command Prompt run: "cd backend"
-If you have "package-lock.json" then simply type "npm install"
-
-else:
-Install following packages: npm install 'package_name'
-If (DEV) then: npm install 'package_name' -D
-<ul>
-    <li>express</li>
-    <li>dotenv</li>
-    <li>sequelize</li>
-    <li>mariadb</li>
-    <li>ors</li>
-    <li>cors</li>
-    <li>uuid</li>
-    <li>bcrypt</li>
-    <!-- Dev Dependencies -->
-    <li>ejs(DEV)</li>
-    <li>nodemon (DEV)</li>
-    <li>typescript (DEV)</li>
-    <li>ts-node (DEV)</li>
-</ul>
+open Command Prompt and enter "npm i"
 
 Create file named: ".env" - use ".env.example" as a base
 .env contains secrets that are needed to run the APIs and connect to the database.
 
+Put .env into /backend folder.
 
-In backend directory: "...\ViruVaravadVeebileht\backend"
-run: npm run dev
+<h3>To start full project</h3>
 
-to close server: CTRL + C in Terminal
+"npm run devstart"
+
+backend port is stated in .env
+
+frontend port is 5173 / http://localhost:5173/
+
+
+<h3>Backend</h3>
+To activate backend 
+"cd backend"
+"npm run dev"
+
+backend should run on localhost:8080
+
+<h3>Frontend</h3>
+
+To activate frontend
+"cd frontend"
+"npm run dev"
 
 <h3>Testing CRUD</h3>
 in .../routes/appRoutes.js there is every route needed to test the CRUD functionality
