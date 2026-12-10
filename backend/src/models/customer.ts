@@ -8,7 +8,7 @@ export class Customer extends Model<InferAttributes<Customer>, InferCreationAttr
     declare DisplayName: string;
     declare Email: string;
     declare Password: string;
-    declare PasswordConfirmation: string;
+    declare PasswordConfirmation: string | null;
 
     declare CustomerID: CreationOptional<string>;
     declare OrderIDList: CreationOptional<JSON | null>;
