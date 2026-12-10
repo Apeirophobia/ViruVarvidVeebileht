@@ -6,29 +6,367 @@
         "description": "Hajusrakenduste näidisprojekt"
     },
     "paths": {
-        "/Contacts": {
+        "/customers": {
+            "summary": "To access customers from database",
+            "description": "GET - Returns list of all customers\nPOST - Creates a new customer",
             "get": {
-                "summary":"Päri loetelu kontaktidest",
-                "responses":{
+                "summary": "Returns list of all customers",
+                "responses": {
                     "200": {
-                        "description":"Õnnestunud päring",
+                        "description": "OK",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "type": "object",
-                                        "properties": {
-                                            "CustomerID" : {
-                                                "type":"string",
-                                                "example":"01a17d4e-7bb5-7615-a365-53ec75a71736"
-                                            },
-                                            "Name" : {
-                                                "type":"string",
-                                                "example":"Lehm"
-                                            }
-                                        }                                        
+                                        "$ref": "#/components/schemas/Customer_Response"
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Adds a customer to database based on request body",
+                "requestBody": {
+                    "description": "Request body must contain FirstName, LastName, DisplayName, Email, Password and PasswordConfirmation. Password and PasswordConfirmation must match.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerPost_Body"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Parameters missing",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerParameterMissing_Response"
+                                }
+                            }
+                        }
+                    },
+                    "406": {
+                        "description": "Passwords do not match",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerPasswordMismatch_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/customers/{id}": {
+            "summary": "Used to get, modify and delete customer by its CustomerID",
+            "description": "GET - GetByID\nPUT - ModifyByID\nDELETE - DeleteByID",
+            "get": {
+                "summary": "GetByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of customer to return",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Customer_Response"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerNotFound_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "ModifyByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of customer to modify",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Request body must contain FirstName, LastName, DisplayName and Email.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CustomerModifyByID_Body"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Customer_Response"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parameters missing",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerModifyParameterMissing_Response"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerNotFound_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "DeleteByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of customer to delete",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomerNotFound_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/contacts": {
+            "summary": "To access contacts from database",
+            "description": "GET - Returns list of all contacts\nPOST - Creates a new contact",
+            "get": {
+                "summary": "Returns list of all contacts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContactGet_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Adds a contact to database based on request body",
+                "requestBody": {
+                    "description": "Request body must contain all required parameters:\nName,\nEmail,\nDescription,\nPhoneNumber",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContactPost_Body"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Parameters missing",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ParameterMissing_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        "/contacts/{id}": {
+
+            "summary": "Used to get, modify and delete contact by its' ContactID",
+            "description": "GET - GetByID\nPUT - ModifyByID\nDELETE - DeleteByID",
+            "get": {
+                "summary": "GetByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of pet to return",
+                        "required": true,
+                        "schema": {
+                            "format": "uuidv",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContactGetByID_Response"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "ModifyByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of pet to return",
+                        "required": true,
+                        "schema": {
+                            "format": "uuidv",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Fill every data field",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContactModifyByID_Body"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ContactModifyByID_Response"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parameters missing",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ParameterMissing_Response"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound_Response"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "DeleteByID",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of pet to return",
+                        "required": true,
+                        "schema": {
+                            "format": "uuidv",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound_Response"
                                 }
                             }
                         }
@@ -36,5 +374,276 @@
                 }
             }
         }
+    },
+    "components": {
+        "schemas": {
+            "Customer_Response": {
+                "type": "object",
+                "properties": {
+                    "CustomerID": {
+                        "format": "uuid",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    },
+                    "Password": {
+                        "type": "string",
+                        "description": "Field returned by the current API implementation.",
+                        "example": "********"
+                    },
+                    "OrderIDList": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": []
+                    }
+                }
+            },
+            "CustomerPost_Body": {
+                "type": "object",
+                "required": [
+                    "FirstName",
+                    "LastName",
+                    "DisplayName",
+                    "Email",
+                    "Password",
+                    "PasswordConfirmation"
+                ],
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    },
+                    "Password": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "test12345"
+                    },
+                    "PasswordConfirmation": {
+                        "type": "string",
+                        "format": "password",
+                        "example": "test12345"
+                    }
+                }
+            },
+            "CustomerModifyByID_Body": {
+                "type": "object",
+                "required": [
+                    "FirstName",
+                    "LastName",
+                    "DisplayName",
+                    "Email"
+                ],
+                "properties": {
+                    "FirstName": {
+                        "type": "string",
+                        "example": "Test"
+                    },
+                    "LastName": {
+                        "type": "string",
+                        "example": "Customer"
+                    },
+                    "DisplayName": {
+                        "type": "string",
+                        "example": "Test Customer"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "test@example.com"
+                    }
+                }
+            },
+            "CustomerParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters (FirstName, LastName, DisplayName, Email, Password, PasswordConfirmation), please review data"
+                    }
+                }
+            },
+            "CustomerPasswordMismatch_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Passwords do not match, please check your info."
+                    }
+                }
+            },
+            "CustomerModifyParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters, please review data"
+                    }
+                }
+            },
+            "CustomerNotFound_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Customer with ID 01a1e859-fe60-72ea-8345-553910c64abe not found"
+                    }
+                }
+            },
+            "ContactGet_Response": {
+                "type": "object",
+                "properties": {
+                    "ContactID": {
+                        "format": "uuidv7",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "Name": {
+                        "type": "string",
+                        "example": "interenetemittingcow"
+                    }
+                }
+            },
+            "ContactPost_Body": {
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string",
+                        "example": "internetemittingcow"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "example": "internetemittingcow@gmail.com"
+                    },
+                    "PhoneNumber": {
+                        "type": "string",
+                        "example": "+372 5626 0306"
+                    }
+                }
+            },
+            "ContactGetByID_Response": {
+                "type": "object",
+                "properties": {
+                    "ContactID": {
+                        "format": "uuidv7",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "Name": {
+                        "type": "string",
+                        "example": "internetemittingcow"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "example": "internetemittingcow@gmail.com"
+                    },
+                    "PhoneNumber": {
+                        "type": "string",
+                        "example": "+372 5626 0306"
+                    }
+                }
+            },
+            "ContactModifyByID_Body": {
+                "type": "object",
+                "properties": {
+                    "Name": {
+                        "type": "string",
+                        "example": "Rabbit"
+                    },
+                    "Email": {
+                        "type": "string",
+                        "example": "bigfatrabbit@gmail.com"
+                    },
+                    "PhoneNumber": {
+                        "type": "string",
+                        "example": "+372 5626 0306"
+                    },
+                    "Description": {
+                        "type": "string",
+                        "example": "Carrot eater"
+                    }
+                }
+            },
+            "ContactModifyByID_Response": {
+                "type": "object",
+                "properties": {
+                    "ContactID": {
+                        "format": "uuidv7",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "Name": {
+                        "type": "string",
+                        "example": "Rabbit" 
+                    },
+                    "Email": {
+                        "type": "string",
+                        "example": "bigfatrabbit@gmail.com"
+                    },
+                    "PhoneNumber": {
+                        "type": "string",
+                        "example": "+372 5626 0306"
+                    },
+                    "Description": {
+                        "type": "string",
+                        "example": "Carrot eater"
+                    }
+                }
+            },
+            "ParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters (Name, Email, PhoneNumber), please review data"
+                    }
+                }
+            },
+            "NotFound_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Contact with this ID is not found: 01a1e859-fe60-72ea-8345-553910c64abe"
+                    }
+                }
+            }
+
+        }
     }
 }
+
+
+
+
