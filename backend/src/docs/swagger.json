@@ -373,8 +373,204 @@
                     }
                 }
             }
+        },
+     "/services": {
+      "summary": "To access services from database",
+      "description": "GET - Returns list of all services\nPOST - Creates a new service",
+      "get": {
+        "summary": "Returns list of all services",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServiceGetAll_Response"
+                  }
+                }
+              }
+            }
+          }
         }
+      },
+      "post": {
+        "summary": "Adds a service to database based on request body",
+        "requestBody": {
+          "description": "Request body must contain ServiceName, Price, Category and Description. Price must be higher than 0.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServicePost_Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "Location": {
+                "description": "URL of the created service",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameters missing or price is invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ServiceParameterMissing_Response"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ServicePriceInvalid_Response"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     },
+    "/services/{id}": {
+      "summary": "Used to get, modify and delete service by its ServiceID",
+      "description": "GET - GetByID\nPUT - ModifyByID\nDELETE - DeleteByID",
+      "get": {
+        "summary": "GetByID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of service to return",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service_Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceNotFound_Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "ModifyByID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of service to modify",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request body must contain ServiceName, Price, Category and Description.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceModifyByID_Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service_Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameters missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceModifyParameterMissing_Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceNotFound_Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "DeleteByID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of service to delete",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceNotFound_Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+    
     "components": {
         "schemas": {
             "Customer_Response": {
@@ -636,6 +832,144 @@
                     "error": {
                         "type": "string",
                         "example": "Contact with this ID is not found: 01a1e859-fe60-72ea-8345-553910c64abe"
+                    }
+                }
+            },
+                        "ServiceGetAll_Response": {
+                "type": "object",
+                "properties": {
+                    "ServiceID": {
+                        "format": "uuid",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "ServiceName": {
+                        "type": "string",
+                        "example": "Website design"
+                    }
+                }
+            },
+            "Service_Response": {
+                "type": "object",
+                "properties": {
+                    "ServiceID": {
+                        "format": "uuid",
+                        "type": "string",
+                        "example": "01a1e859-fe60-72ea-8345-553910c64abe"
+                    },
+                    "ServiceName": {
+                        "type": "string",
+                        "example": "Website design"
+                    },
+                    "Description": {
+                        "type": "string",
+                        "example": "Custom responsive website design"
+                    },
+                    "Price": {
+                        "type": "number",
+                        "example": 199.99
+                    },
+                    "Category": {
+                        "type": "string",
+                        "example": "Web"
+                    }
+                }
+            },
+            "ServicePost_Body": {
+                "type": "object",
+                "required": [
+                    "ServiceName",
+                    "Price",
+                    "Category",
+                    "Description"
+                ],
+                "properties": {
+                    "ServiceName": {
+                        "type": "string",
+                        "example": "Website design"
+                    },
+                    "Description": {
+                        "type": "string",
+                        "example": "Custom responsive website design"
+                    },
+                    "Price": {
+                        "type": "number",
+                        "minimum": 0.01,
+                        "example": 199.99
+                    },
+                    "Category": {
+                        "type": "string",
+                        "example": "Web"
+                    }
+                }
+            },
+            "ServiceModifyByID_Body": {
+                "type": "object",
+                "required": [
+                    "ServiceName",
+                    "Price",
+                    "Category",
+                    "Description"
+                ],
+                "properties": {
+                    "ServiceName": {
+                        "type": "string",
+                        "example": "Website design"
+                    },
+                    "Description": {
+                        "type": "string",
+                        "example": "Custom responsive website design"
+                    },
+                    "Price": {
+                        "type": "number",
+                        "example": 249.99
+                    },
+                    "Category": {
+                        "type": "string",
+                        "example": "Web"
+                    }
+                }
+            },
+            "ServiceParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters, please review data"
+                    },
+                    "missingData": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": ["Price", "Category"]
+                    }
+                }
+            },
+            "ServicePriceInvalid_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Price should be higher than 0"
+                    }
+                }
+            },
+            "ServiceModifyParameterMissing_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Missing parameters, please review data"
+                    }
+                }
+            },
+            "ServiceNotFound_Response": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Service with this ID is not found: 01a1e859-fe60-72ea-8345-553910c64abe"
                     }
                 }
             }
