@@ -3,6 +3,8 @@ import { db } from "../db.ts"
 import Utilities from "./Utilities.ts";
 import { v7 as uuidv7 } from "uuid";
 
+const allowedStatuses = ["new", "contacted", "agreed", "done", "cancelled"];
+
 const OrdersController = {
 
     async create (req: express.Request, res: express.Response) {
@@ -10,6 +12,9 @@ const OrdersController = {
 
         if (!req.body.Description) {
             return res.status(400).send({error: "Missing parameters, please review data"});
+        }
+        if (req.body.Status && !allowedStatuses.includes(req.body.Status)) {
+            return res.status(400).send({error: "Invalid status, please review data"});
         }
 
         const newOrder = {
@@ -49,6 +54,9 @@ const OrdersController = {
         }
         if (!req.body.Description || !req.body.Status) {
             return res.status(400).send({error: "Missing parameters, please review data"});
+        }
+        if (!allowedStatuses.includes(req.body.Status)) {
+            return res.status(400).send({error: "Invalid status, please review data"});
         }
 
         orderToBeModified.Description = req.body.Description;
