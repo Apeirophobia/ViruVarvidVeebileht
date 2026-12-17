@@ -4,13 +4,12 @@ import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequel
 
 export class Order extends Model<InferAttributes<Order>, InferCreationAttributes<Order>> {
     declare OrderID: CreationOptional<string>;
-    declare ServiceCategory: CreationOptional<string>;
-    declare Price: CreationOptional<number>;
-    declare CustomerName: CreationOptional<string>;
-    declare CustomerEmail: CreationOptional<string>;
+    declare Description: CreationOptional<string | null>;
+    declare Status: CreationOptional<OrderStatus>;
+    declare Price: CreationOptional<number | null>;
     declare OrderedAt: CreationOptional<Date>;
-    declare ServiceID: CreationOptional<string>;
-    declare CustomerID: CreationOptional<string>;
+    declare ServiceID: CreationOptional<string | null>;
+    declare CustomerID: CreationOptional<string | null>;
 }
 
 
