@@ -15,6 +15,7 @@ import ServicesView from "./views/ServicesView.vue";
         <RouterLink id="RL_Register" to="/register">Register</RouterLink>
         <RouterLink id="RL_Contacts" to="/contacts">Contacts</RouterLink>
         <RouterLink id="RL_Customers" to="/customers">Customers</RouterLink>
+        <RouterLink id="RL_Orders" to="/orders">Orders</RouterLink>
       </nav>
     </header>
 
