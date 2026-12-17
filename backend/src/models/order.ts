@@ -1,6 +1,7 @@
 import { DataTypes, Model, UUIDV4 } from "sequelize";
 import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequelize } from "sequelize";
 
+type OrderStatus = "new" | "contacted" | "agreed" | "done" | "cancelled";
 
 export class Order extends Model<InferAttributes<Order>, InferCreationAttributes<Order>> {
     declare OrderID: CreationOptional<string>;
@@ -25,20 +26,17 @@ export default function initOrderModel (
                 defaultValue: UUIDV4,
                 primaryKey: true
             },
-            ServiceCategory: {
+            Description: {
                 type: DataTypes.STRING,
                 allowNull: true
+            },
+            Status: {
+                type: DataTypes.ENUM("new", "contacted", "agreed", "done", "cancelled"),
+                allowNull: false,
+                defaultValue: "new"
             },
             Price: {
-                type: DataTypes.INTEGER,
-                allowNull: true
-            },
-            CustomerName: {
-                type: DataTypes.STRING,
-                allowNull: true
-            },
-            CustomerEmail: {
-                type: DataTypes.STRING,
+                type: DataTypes.DECIMAL(10, 2),
                 allowNull: true
             },
             OrderedAt: {
@@ -57,7 +55,8 @@ export default function initOrderModel (
         },
         {
             sequelize,
-            modelName: "Order"
+            modelName: "Order",
+            createdAt: "OrderedAt",
         }
     )
     console.log(Order === sequelize.models.Order);
